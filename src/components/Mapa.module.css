@@ -1,0 +1,155 @@
+/* src/components/Mapa.module.css */
+
+.container {
+  height: 100vh;
+  width: 100%;
+  position: relative; /* Essencial para sobrepor elementos */
+}
+
+/* Estilo do Cabeçalho Superior */
+.header {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza horizontalmente */
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 10px 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  z-index: 1000; /* Garante que fique acima do mapa */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(5px); /* Efeito de vidro embaçado */
+  border: 1px solid rgba(0, 128, 0, 0.2);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #006400; /* Verde escuro sustentável */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.logoIcon {
+  font-size: 1.5rem;
+}
+
+/* Estilo do Painel de Legenda (Canto Inferior Esquerdo) */
+.legenda {
+  position: absolute;
+  bottom: 20px;
+  left: 10px;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-width: 250px;
+  font-family: sans-serif;
+  border-left: 5px solid #32CD32; /* Detalhe em verde limão */
+}
+
+.legenda h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.legenda ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.legenda li {
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Estilos para as cores dos ícones no Mapa (via Filtro CSS) */
+.iconVerde { filter: hue-rotate(90deg) brightness(0.8); }
+.iconAmarelo { filter: hue-rotate(10deg) brightness(1.2); }
+.iconCinza { filter: grayscale(100%); }
+
+/* Estilos para as bolinhas da Legenda */
+.dot {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.bgVerde { background-color: #2ecc71; }
+.bgAmarelo { background-color: #f1c40f; }
+.bgCinza { background-color: #95a5a6; }
+
+/* Botão de Localização */
+.btnLocalizacao {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.btnLocalizacao:hover {
+  transform: scale(1.1);
+  background-color: #27ae60;
+}
+
+.iconVerde { filter: hue-rotate(90deg); }
+.iconAmarelo { filter: hue-rotate(10deg) brightness(1.2); }
+.iconCinza { filter: grayscale(100%); }
+.iconAzul { filter: hue-rotate(190deg); } /* Diferente para o usuário */
+
+.dot { height: 12px; width: 12px; border-radius: 50%; display: inline-block; }
+.bgVerde { background-color: #2ecc71; }
+.bgAmarelo { background-color: #f1c40f; }
+.bgCinza { background-color: #95a5a6; }
+
+.barraColeta {
+  position: absolute;
+  top: 90px; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 400px;
+  background-color: #27ae60;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  z-index: 1001;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  font-family: sans-serif;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.barraColeta strong {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
